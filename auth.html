@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prisijungimas</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-left">
+            <a href="/">Pagrindinis</a>
+            <a href="/create">Sukurti skelbimą</a>
+            <a href="/human-corner">Paskyrą</a>
+        </div>
+        <div class="nav-right">
+            <a class="active" href="/auth">Prisijungti</a>
+        </div>
+    </nav>
+    <div class="weird-login-zone">
+        <div class="left">
+            <h1>Registruotis</h1>
+            <form id="registerForm">
+                <input type="text" name="name" placeholder="Vardas" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="password" name="password" placeholder="Slaptažodis" required>
+                <button type="submit">Registracija</button>
+            </form>
+        </div>
+        <div class="right">
+            <h1>Prisijungimas</h1>
+            <form id="loginForm">
+                <input type="text" name="identifier" placeholder="Vardas arba email" required>
+                <input type="password" name="password" placeholder="Slaptažodis" required>
+                <button type="submit">Prisijungti</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h2>Error</h2>
+            <p id="modalMessage"></p>
+            <button onclick="closeModal()">OK</button>
+        </div>
+    </div>
+
+    <script>
+        function showModal(message) {
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('modal').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('show');
+        }
+
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            try {
+                const res = await fetch('/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(Object.fromEntries(formData))
+                });
+                const data = await res.json();
+                if (data.success) {
+                    window.location.href = data.redirect;
+                } else {
+                    showModal(data.message);
+                }
+            } catch (e) {
+                showModal('Request failed');
+            }
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            try {
+                const res = await fetch('/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(Object.fromEntries(formData))
+                });
+                const data = await res.json();
+                if (data.success) {
+                    window.location.href = data.redirect;
+                } else {
+                    showModal(data.message);
+                }
+            } catch (e) {
+                showModal('Request failed');
+            }
+        });
+    </script>
+</body>
+</html>

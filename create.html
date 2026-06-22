@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skelbimai</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-left">
+            <a href="/">Pagrindinis</a>
+            <a class="active" href="/create">Sukurti skelbimą</a>
+            <a href="/human-corner">Paskyra</a>
+        </div>
+        <div class="nav-right">
+            <a href="/logout">Atsijungti</a>
+        </div>
+    </nav>
+    <div class="tiny-form-cave">
+        <h1>Sukurti skelbimą</h1>
+        <form action="/create" method="POST" enctype="multipart/form-data">
+            <input type="text" name="title" placeholder="Pavadinimas" required>
+            <input type="number" name="price" placeholder="Kaina eurais" required>
+            <input type="text" name="category" placeholder="Kategorija" required>
+            <textarea name="description" placeholder="Aprašymas" required></textarea>
+            <input type="text" name="phone" placeholder="Telefono numeris" required>
+            <input type="file" name="image" accept="image/*">
+            <button type="submit">Sukurti skelbimą</button>
+        </form>
+    </div>
+</body>
+</html>
